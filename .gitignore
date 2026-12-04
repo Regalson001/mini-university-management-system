@@ -1,0 +1,28 @@
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor settings
+.vscode/*
+!.vscode/extensions.json
+
+# Temporary files
+*.tmp
+*.log
+*.bak
+
+# Dependencies (not required for this project)
+node_modules/
+
+# Environment variables
+.env
+.env.local
+
+# Build and distribution directories
+dist/
+build/
+
+# Local backups
+*.backup
