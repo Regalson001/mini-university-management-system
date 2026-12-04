@@ -1,0 +1,496 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="A modern mini university management portal for student dashboards, course enrollment, academic tracking and announcements.">
+
+    <meta name="theme-color" content="#14213d">
+
+    <title>UniPortal | University Management System</title>
+
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar" id="sidebar">
+
+            <div class="brand">
+                <div class="brand-icon">U</div>
+                <div>
+                    <h2>UniPortal</h2>
+                    <span>Student Management</span>
+                </div>
+            </div>
+
+            <div class="sidebar-label">MAIN MENU</div>
+
+            <nav class="navigation" aria-label="Main navigation">
+
+                <button class="nav-link active" data-view="dashboard">
+                    <span class="nav-icon">▦</span>
+                    Dashboard
+                </button>
+
+                <button class="nav-link" data-view="courses">
+                    <span class="nav-icon">▤</span>
+                    Course Catalog
+                </button>
+
+                <button class="nav-link" data-view="enrollment">
+                    <span class="nav-icon">＋</span>
+                    My Enrollment
+                </button>
+
+                <button class="nav-link" data-view="timetable">
+                    <span class="nav-icon">▦</span>
+                    Timetable
+                </button>
+
+                <button class="nav-link" data-view="academics">
+                    <span class="nav-icon">◈</span>
+                    GPA & Credits
+                </button>
+
+                <button class="nav-link" data-view="announcements">
+                    <span class="nav-icon">◉</span>
+                    Announcements
+                    <span class="nav-count" id="announcementBadge">3</span>
+                </button>
+
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="help-card">
+                    <div class="help-icon">?</div>
+                    <h3>Need assistance?</h3>
+                    <p>Contact the student support department.</p>
+                    <a href="mailto:support@uniportal.example">
+                        Contact Support →
+                    </a>
+                </div>
+
+                <div class="sidebar-footer">
+                    <span>UniPortal v1.0.0</span>
+                    <span>Academic Portal</span>
+                </div>
+            </div>
+
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <!-- TOP HEADER -->
+            <header class="topbar">
+
+                <div class="topbar-left">
+
+                    <button
+                        class="mobile-menu"
+                        id="mobileMenu"
+                        aria-label="Toggle navigation"
+                        aria-expanded="false"
+                        aria-controls="sidebar"
+                    >
+                        ☰
+                    </button>
+
+                    <div>
+                        <p class="breadcrumb">Student Portal / <span id="breadcrumbName">Dashboard</span></p>
+                        <h1 id="pageTitle">Dashboard Overview</h1>
+                    </div>
+
+                </div>
+
+                <div class="topbar-right">
+
+                    <button
+                        class="notification-button"
+                        id="notificationButton"
+                        aria-label="View announcements"
+                    >
+                        ♧
+                        <span class="notification-dot"></span>
+                    </button>
+
+                    <div class="profile">
+
+                        <div class="avatar">SN</div>
+
+                        <div class="profile-details">
+                            <strong id="profileName">Student Name</strong>
+                            <span>Undergraduate Student</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </header>
+
+            <!-- VIEW CONTENT -->
+            <div class="content-area">
+
+                <!-- DASHBOARD VIEW -->
+                <section class="view active" id="dashboard">
+
+                    <div class="welcome-section">
+                        <div>
+                            <p class="eyebrow">STUDENT OVERVIEW</p>
+                            <h2>Welcome back, <span id="welcomeName">Student</span> 👋</h2>
+                            <p>Here's what's happening with your academic journey.</p>
+                        </div>
+
+                        <button class="primary-button" data-navigate="courses">
+                            + Explore Courses
+                        </button>
+                    </div>
+
+                    <div class="stats-grid">
+
+                        <article class="stat-card">
+                            <div class="stat-top">
+                                <span>Enrolled Courses</span>
+                                <span class="stat-icon blue">▤</span>
+                            </div>
+                            <h2 id="statCourses">0</h2>
+                            <p>Current semester</p>
+                        </article>
+
+                        <article class="stat-card">
+                            <div class="stat-top">
+                                <span>Total Credits</span>
+                                <span class="stat-icon purple">◈</span>
+                            </div>
+                            <h2 id="statCredits">0</h2>
+                            <p>Registered credits</p>
+                        </article>
+
+                        <article class="stat-card">
+                            <div class="stat-top">
+                                <span>Current GPA</span>
+                                <span class="stat-icon green">★</span>
+                            </div>
+                            <h2 id="statGPA">0.00</h2>
+                            <p>Based on recorded grades</p>
+                        </article>
+
+                        <article class="stat-card">
+                            <div class="stat-top">
+                                <span>Announcements</span>
+                                <span class="stat-icon orange">◉</span>
+                            </div>
+                            <h2 id="statAnnouncements">0</h2>
+                            <p>University updates</p>
+                        </article>
+
+                    </div>
+
+                    <div class="dashboard-grid">
+
+                        <article class="panel">
+                            <div class="panel-header">
+                                <div>
+                                    <h3>My Enrolled Courses</h3>
+                                    <p>Your registered academic units</p>
+                                </div>
+
+                                <button class="text-button" data-navigate="enrollment">
+                                    View All →
+                                </button>
+                            </div>
+
+                            <div id="dashboardCourses" class="course-list"></div>
+                        </article>
+
+                        <article class="panel">
+                            <div class="panel-header">
+                                <div>
+                                    <h3>Upcoming Classes</h3>
+                                    <p>Your next scheduled sessions</p>
+                                </div>
+                            </div>
+
+                            <div id="upcomingClasses" class="upcoming-list"></div>
+                        </article>
+
+                    </div>
+
+                    <article class="panel announcement-preview">
+                        <div class="panel-header">
+                            <div>
+                                <h3>Latest Announcements</h3>
+                                <p>Updates from the university</p>
+                            </div>
+
+                            <button class="text-button" data-navigate="announcements">
+                                See All →
+                            </button>
+                        </div>
+
+                        <div id="dashboardAnnouncements"></div>
+                    </article>
+
+                </section>
+
+
+                <!-- COURSE CATALOG VIEW -->
+                <section class="view" id="courses">
+
+                    <div class="section-heading">
+                        <div>
+                            <p class="eyebrow">ACADEMIC RESOURCES</p>
+                            <h2>Course Catalog</h2>
+                            <p>Discover available courses and register for your preferred units.</p>
+                        </div>
+                    </div>
+
+                    <div class="filter-panel">
+
+                        <div class="search-wrapper">
+                            <span>⌕</span>
+                            <input
+                                type="search"
+                                id="courseSearch"
+                                placeholder="Search course name or code..."
+                                aria-label="Search courses"
+                            >
+                        </div>
+
+                        <select id="departmentFilter" aria-label="Filter by department">
+                            <option value="all">All Departments</option>
+                        </select>
+
+                        <select id="levelFilter" aria-label="Filter by level">
+                            <option value="all">All Levels</option>
+                            <option value="100">Year 1</option>
+                            <option value="200">Year 2</option>
+                            <option value="300">Year 3</option>
+                            <option value="400">Year 4</option>
+                        </select>
+
+                    </div>
+
+                    <div class="catalog-summary">
+                        <span id="courseResultCount">0 courses available</span>
+                        <span id="catalogEnrollmentCount">0 enrolled</span>
+                    </div>
+
+                    <div class="catalog-grid" id="courseGrid"></div>
+
+                </section>
+
+
+                <!-- ENROLLMENT VIEW -->
+                <section class="view" id="enrollment">
+
+                    <div class="section-heading">
+                        <div>
+                            <p class="eyebrow">REGISTRATION CENTER</p>
+                            <h2>My Enrollment</h2>
+                            <p>Manage your registered courses and academic credits.</p>
+                        </div>
+
+                        <button class="primary-button" data-navigate="courses">
+                            + Add Courses
+                        </button>
+                    </div>
+
+                    <div class="enrollment-summary">
+
+                        <article class="summary-card">
+                            <span>Registered Courses</span>
+                            <h2 id="enrolledCount">0</h2>
+                        </article>
+
+                        <article class="summary-card">
+                            <span>Total Credit Hours</span>
+                            <h2 id="enrolledCredits">0</h2>
+                        </article>
+
+                        <article class="summary-card">
+                            <span>Credit Limit</span>
+                            <h2 id="remainingCredits">21</h2>
+                        </article>
+
+                    </div>
+
+                    <article class="panel">
+
+                        <div class="panel-header">
+                            <div>
+                                <h3>Registered Courses</h3>
+                                <p>Your current semester enrollment</p>
+                            </div>
+                        </div>
+
+                        <div class="table-responsive">
+
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>COURSE</th>
+                                        <th>DEPARTMENT</th>
+                                        <th>LEVEL</th>
+                                        <th>CREDITS</th>
+                                        <th>ACTION</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody id="enrollmentTable"></tbody>
+
+                            </table>
+
+                        </div>
+
+                        <div id="emptyEnrollment" class="empty-state hidden">
+                            <div>▤</div>
+                            <h3>No courses registered</h3>
+                            <p>Explore the catalog to start building your semester.</p>
+                            <button class="primary-button" data-navigate="courses">
+                                Browse Courses
+                            </button>
+                        </div>
+
+                    </article>
+
+                </section>
+
+
+                <!-- TIMETABLE VIEW -->
+                <section class="view" id="timetable">
+
+                    <div class="section-heading">
+                        <div>
+                            <p class="eyebrow">WEEKLY SCHEDULE</p>
+                            <h2>My Timetable</h2>
+                            <p>Review your weekly class schedule.</p>
+                        </div>
+                    </div>
+
+                    <div class="panel timetable-panel">
+
+                        <div class="panel-header">
+                            <div>
+                                <h3>Weekly Class Schedule</h3>
+                                <p>Monday – Friday</p>
+                            </div>
+                        </div>
+
+                        <div id="timetableContent"></div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- GPA VIEW -->
+                <section class="view" id="academics">
+
+                    <div class="section-heading">
+                        <div>
+                            <p class="eyebrow">ACADEMIC PERFORMANCE</p>
+                            <h2>GPA & Credit Tracker</h2>
+                            <p>Monitor your academic progress and recorded grades.</p>
+                        </div>
+                    </div>
+
+                    <div class="gpa-overview">
+
+                        <article class="gpa-card">
+                            <p>Current GPA</p>
+                            <h2 id="gpaDisplay">0.00</h2>
+                            <span>4.00 grading scale</span>
+                        </article>
+
+                        <article class="summary-card">
+                            <span>Completed Credits</span>
+                            <h2 id="completedCredits">0</h2>
+                        </article>
+
+                        <article class="summary-card">
+                            <span>Graded Courses</span>
+                            <h2 id="gradedCourses">0</h2>
+                        </article>
+
+                    </div>
+
+                    <article class="panel">
+
+                        <div class="panel-header">
+                            <div>
+                                <h3>Academic Grade Records</h3>
+                                <p>Enter grades for your registered courses.</p>
+                            </div>
+                        </div>
+
+                        <div class="table-responsive">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>COURSE</th>
+                                        <th>CREDITS</th>
+                                        <th>GRADE</th>
+                                        <th>GRADE POINT</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody id="gradesTable"></tbody>
+                            </table>
+                        </div>
+
+                        <div class="grade-note">
+                            GPA is calculated using credit-weighted grade points.
+                            Only courses with recorded grades are included.
+                        </div>
+
+                    </article>
+
+                </section>
+
+
+                <!-- ANNOUNCEMENTS VIEW -->
+                <section class="view" id="announcements">
+
+                    <div class="section-heading">
+                        <div>
+                            <p class="eyebrow">UNIVERSITY NEWS</p>
+                            <h2>Announcements</h2>
+                            <p>Stay informed about important university activities.</p>
+                        </div>
+                    </div>
+
+                    <div class="announcement-grid" id="announcementGrid"></div>
+
+                </section>
+
+            </div>
+
+            <footer class="main-footer">
+                <p>© <span id="currentYear"></span> UniPortal University Management System.</p>
+                <p>Built with HTML, CSS & JavaScript.</p>
+            </footer>
+
+        </main>
+
+    </div>
+
+    <div
+        class="toast"
+        id="toast"
+        role="status"
+        aria-live="polite"
+    ></div>
+
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+
+</body>
+</html>
